@@ -84,6 +84,7 @@ Script: [04-group-policy.ps1](scripts/04-group-policy.ps1)
 `LabDB` uses Windows authentication only. Read access is given to the `db-readers` group. A SQL Agent job makes a full backup every day at 02:00 (while SQL01 is running).
 Scripts: [05-create-labdb.sql](scripts/05-create-labdb.sql), [05-backup-restore-test.ps1](scripts/05-backup-restore-test.ps1), [05-daily-backup-job.ps1](scripts/05-daily-backup-job.ps1), [05-reader-access-test.ps1](scripts/05-reader-access-test.ps1)
 
+![LabDB opened in SSMS as lina](images/stage5-ssms-labdb.png)
 ![Backup, delete, restore](images/stage5-backup-delete-restore.png)
 ![Daily job succeeded](images/stage5-daily-backup-job.png)
 ![lina can read but not change data](images/stage5-lina-readonly-test.png)
