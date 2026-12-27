@@ -1,0 +1,7 @@
+# Never commit disk images, installers or backups
+*.iso
+*.vdi
+*.vbox*
+*.bak
+*.exe
+*.log
