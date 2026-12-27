@@ -37,6 +37,23 @@ LAB
 ### 1. Network and virtual machines
 A NAT network with VirtualBox's own DHCP turned off, so DC01 is the only DHCP server. The Windows VMs were installed with unattended installation skipped.
 
+```text
+> VBoxManage natnetwork list LabNet
+Name:         LabNet
+Enabled:      Yes
+Network:      192.168.50.0/24
+Gateway:      192.168.50.1
+DHCP Server:  No
+```
+
+A snapshot was taken after each tested stage, with the VMs shut down:
+
+```text
+DC01      Stage1-Clean > Stage2-AD-DNS-DHCP > Stage3-OUs-Users-Groups > Stage4-Join-GPOs > Stage5-SQL-LabDB > Stage6-Ubuntu-Joined
+SQL01     Stage1-Clean > Stage2-AD-DNS-DHCP > Stage3-OUs-Users-Groups > Stage4-Join-GPOs > Stage5-SQL-LabDB
+ubuntu01  Stage6-Ubuntu-Joined
+```
+
 ### 2. Domain controller, DNS and DHCP
 DC01 hosts the domain, forwards outside names to 1.1.1.1 and 8.8.8.8, and leases 192.168.50.100-200.
 Script: [02-domain-dns-dhcp.ps1](scripts/02-domain-dns-dhcp.ps1)
